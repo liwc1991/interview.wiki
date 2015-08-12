@@ -95,3 +95,29 @@ FAQ5: 进程间通信与线程间通信之间的关系?
 1、STL的map底层是用红黑树实现的，查找时间复杂度是log(n)；
 
 2、STL的hash_map底层是用hash表存储的，查询时间复杂度是O(1)；
+
+##linux下 ps aux 对系统进程进行监测
+
+USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+
+root         1  0.0  0.0  10368   676 ?        Ss   Nov02   0:00 init [3]                  
+
+root         2  0.0  0.0      0     0 ?        S<   Nov02   0:01 [migration/0]
+
+root         3  0.0  0.0      0     0 ?        SN   Nov02   0:00 [ksoftirqd/0]
+
+ps工具标识进程的5种状态码: 
+
+D 不可中断 uninterruptible sleep (usually IO) 
+
+R 运行 runnable (on run queue) 
+
+S 中断 sleeping 
+
+T 停止 traced or stopped 
+
+Z 僵死 a defunct (”zombie”) process 
+
+
+
+
