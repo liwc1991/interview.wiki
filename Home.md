@@ -2,6 +2,7 @@
 
 插入
 
+```
 int* insert(int a[],int length,int num)
 {
 int b=new int[length+1];
@@ -33,5 +34,6 @@ else
    break;
 }
 
-
 }
+
+```
