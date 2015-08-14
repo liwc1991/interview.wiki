@@ -118,5 +118,11 @@ T 停止 traced or stopped
 Z 僵死 a defunct (”zombie”) process 
 
 
+##python多线程中要响应Ctrl+C的信号以杀死整个进程，需要：
+
+1.把所有子线程设为Daemon；
+2.使用isAlive()函数判断所有子线程是否完成，而不是在主线程中用join()函数等待完成；
+3.写一个响应Ctrl+C信号的函数，修改全局变量，使得各子线程能够检测到，并正常退出。
+
 
 
