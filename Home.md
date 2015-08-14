@@ -223,3 +223,113 @@ int pthread_mutex_unlock(pthread_mutex_t *mutex)
 int sem_post(sem_t * sem) 
 
 int sem_wait(sem_t * sem) 
+
+
+#TCP和UDP的区别
+
+1、TCP面向连接UDP是无连接的，即发送数据之前不需要建立连接
+
+2、TCP提供可靠的服务。也就是说，通过TCP连接传送的数据，无差错，不丢失，不重复，且按序到达;UDP尽最大努力交付，即不保证可靠交付
+
+3、TCP面向字节流，实际上是TCP把数据看成一连串无结构的字节流，TCP有一个缓冲，当应用程序传送的数据块太长，TCP就可以把它划分短一些再传送。如果应用程序一次只发送一个字节，TCP也可以等待积累有足够多的字节后再构成报文段发送出去。
+
+UDP是面向报文的，发送方的UDP对应用程序交下来的报文，在添加首部后就向下交付给IP层。既不拆分，也不合并，而是保留这些报文的边界，因此，应用程序需要选择合适的报文大小。
+
+
+4、UDP没有拥塞控制，因此网络出现拥塞不会使源主机的发送速率降低（对实时应用很有用，如IP电话，实时视频会议等）
+对系统资源的要求（TCP较多，UDP少）；
+
+
+5、每一条TCP连接只能是点到点的;UDP支持一对一，一对多，多对一和多对多的交互通信
+
+6、TCP首部开销20字节;UDP的首部开销小，只有8个字节
+
+7、TCP的逻辑通信信道是全双工的可靠信道，UDP则是不可靠信道
+
+
+
+#TCP协议如何来保证传输的可靠性
+
+TCP提供一种面向连接的、可靠的字节流服务。 
+
+面向连接：意味着两个使用TCP的应用（通常是一个客户和一个服务器）在彼此交换数据之前必须先建立一个TCP连接。
+在一个TCP连接中，仅有两方进行彼此通信。广播和多播不能用于TCP。 
+
+TCP通过下列方式来提供可靠性：
+
+1、应用数据被分割成TCP认为最适合发送的数据块。这和UDP完全不同，应用程序产生的数据报长度将保持不变。                        (将数据截断为合理的长度)
+
+2、当TCP发出一个段后，它启动一个定时器，等待目的端确认收到这个报文段。如果不能及时收到一个确认，将重发这个报文段。
+(超时重发)
+
+3、当TCP收到发自TCP连接另一端的数据，它将发送一个确认。这个确认不是立即发送，通常将推迟几分之一秒 。                                                              
+(对于收到的请求，给出确认响应)
+(之所以推迟，可能是要对包做完整校验)
+
+4、 TCP将保持它首部和数据的检验和。这是一个端到端的检验和，目的是检测数据在传输过程中的任何变化。
+如果收到段的检验和有差错，TCP将丢弃这个报文段和不确认收到此报文段（希望发端超时并重发）。     
+(校验出包有错，丢弃报文段，不给出响应，TCP发送数据端，超时时会重发数据)
+
+5、既然TCP报文段作为IP数据报来传输，而IP数据报的到达可能会失序，因此TCP报文段的到达也可能会失序。
+如果必要，TCP将对收到的数据进行重新排序，将收到的数据以正确的顺序交给应用层。 
+(对失序数据进行重新排序，然后才交给应用层)
+
+6、既然IP数据报会发生重复，TCP的接收端必须丢弃重复的数据。
+(对于重复数据，能够丢弃重复数据)
+
+7、TCP还能提供流量控制。 
+ 
+#各个报文封装
+
+1、MAC
+```
+typedef struct _MAC_FRAME_HEADER
+{
+ char m_cDstMacAddress[6];    //目的mac地址
+ char m_cSrcMacAddress[6];    //源mac地址
+ short m_cType;       　　　　　//上一层协议类型，如0x0800代表上一层是IP协议，0x0806为arp
+}
+```
+2.IP
+```
+typedef struct _IP_HEADER 
+{
+ char m_cVersionAndHeaderLen;     　　//版本信息(前4位)，头长度(后4位)
+ char m_cTypeOfService;      　　　　　 // 服务类型8位
+ short m_sTotalLenOfPacket;    　　　　//数据包长度
+ short m_sPacketID;      　　　　　　　 //数据包标识
+ short m_sSliceinfo;      　　　　　　　  //分片使用
+ char m_cTTL;        　　　　　　　　　　//存活时间
+ char m_cTypeOfProtocol;    　　　　　 //协议类型
+ short m_sCheckSum;      　　　　　　 //校验和
+ unsigned int m_uiSourIp;     　　　　　//源ip
+ unsigned int m_uiDestIp;     　　　　　//目的ip
+} 
+```
+
+3.TCP
+```
+typedef struct _TCP_HEADER 
+{
+ short m_sSourPort;        　　　　　　// 源端口号16bit
+ short m_sDestPort;       　　　　　　 // 目的端口号16bit
+ unsigned int m_uiSequNum;       　　// 序列号32bit
+ unsigned int m_uiAcknowledgeNum;  // 确认号32bit
+ short m_sHeaderLenAndFlag;      　　// 前4位：TCP头长度；中6位：保留；后6位：标志位
+ short m_sWindowSize;       　　　　　// 窗口大小16bit
+ short m_sCheckSum;        　　　　　 // 检验和16bit
+ short m_surgentPointer;      　　　　 // 紧急数据偏移量16bit
+}
+```
+
+4.UDP
+```
+typedef struct _UDP_HEADER 
+{
+ unsigned short m_usSourPort;    　　　// 源端口号16bit
+ unsigned short m_usDestPort;    　　　// 目的端口号16bit
+ unsigned short m_usLength;    　　　　// 数据包长度16bit
+ unsigned short m_usCheckSum;    　　// 校验和16bit
+}
+```
+
