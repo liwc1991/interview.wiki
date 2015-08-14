@@ -207,3 +207,19 @@ thread.start();
 
     如果使用ThreadLocal管理变量，则每一个使用该变量的线程都获得该变量的副本， 
     副本之间相互独立，这样每一个线程都可以随意修改自己的变量副本，而不会对其他线程产生影响。
+
+#c++多线程同步
+
+1. 互斥锁 
+
+int pthread_mutex_lock(pthread_mutex_t *mutex) 
+
+int pthread_mutex_unlock(pthread_mutex_t *mutex) 
+
+2. 条件变量
+
+3. 信号量
+
+int sem_post(sem_t * sem) 
+
+int sem_wait(sem_t * sem) 
