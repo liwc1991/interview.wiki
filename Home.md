@@ -348,6 +348,7 @@ HTTP请求报文由请求行（request line）、请求头部（header）、空�
 
 请求行由请求方法字段、URL字段和HTTP协议版本字段3个字段组成，它们用空格分隔。例如，GET /index.html HTTP/1.1。
 
+Cookie头由客户端发送，包含在HTTP请求的头部中。
 
 
 
