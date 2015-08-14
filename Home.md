@@ -138,7 +138,7 @@ Z 僵死 a defunct (”zombie”) process
 #JAVA多线程实现
 
 JAVA多线程实现方式主要有三种：继承Thread类、实现Runnable接口、使用ExecutorService、Callable、Future实现有返回结果的多线程。其中前两种方式线程执行完后都没有返回值，只有最后一种是带返回值的。
-···
+```
 public class MyThread extends Thread {
 　　public void run() {
 　　 System.out.println("MyThread.run()");
@@ -147,8 +147,8 @@ public class MyThread extends Thread {
 在合适的地方启动线程如下：
 MyThread myThread1 = new MyThread();
 myThread1.start();
-···
-···
+```
+```
 public class MyThread extends OtherClass implements Runnable {  
 　　public void run() {  
 　　 System.out.println("MyThread.run()");  
@@ -165,5 +165,4 @@ public class MyThread extends OtherClass implements Runnable {
 MyThread myThread = new MyThread();  
 Thread thread = new Thread(myThread);  
 thread.start();  
-···
-
+```
