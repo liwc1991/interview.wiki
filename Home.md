@@ -166,3 +166,44 @@ MyThread myThread = new MyThread();
 Thread thread = new Thread(myThread);  
 thread.start();  
 ```
+
+#JAVA多线程同步
+1.同步方法 
+   即有synchronized关键字修饰的方法。 
+   由于java的每个对象都有一个内置锁，当用此关键字修饰方法时， 内置锁会保护整个方法。在调用该方法前，需要获得内置锁，否则就处于阻塞状态。
+ 
+ 
+   代码如： 
+   public synchronized void save(){}
+
+2.使用特殊域变量(volatile)实现线程同步
+ 
+    a.volatile关键字为域变量的访问提供了一种免锁机制， 
+
+    b.使用volatile修饰域相当于告诉虚拟机该域可能会被其他线程更新，
+ 
+    c.因此每次使用该域就要重新计算，而不是使用寄存器中的值 
+
+    d.volatile不会提供任何原子操作，它也不能用来修饰final类型的变量
+
+3.使用重入锁实现线程同步
+ 
+    在JavaSE5.0中新增了一个java.util.concurrent包来支持同步。 
+    ReentrantLock类是可重入、互斥、实现了Lock接口的锁， 
+    它与使用synchronized方法和快具有相同的基本行为和语义，并且扩展了其能力
+ 
+ 
+    ReenreantLock类的常用方法有：
+ 
+        ReentrantLock() : 创建一个ReentrantLock实例 
+
+        lock() : 获得锁 
+
+        unlock() : 释放锁 
+
+    注：ReentrantLock()还有一个可以创建公平锁的构造方法，但由于能大幅度降低程序运行效率，
+
+4.使用局部变量实现线程同步 
+
+    如果使用ThreadLocal管理变量，则每一个使用该变量的线程都获得该变量的副本， 
+    副本之间相互独立，这样每一个线程都可以随意修改自己的变量副本，而不会对其他线程产生影响。
