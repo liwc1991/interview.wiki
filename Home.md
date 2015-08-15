@@ -95,7 +95,7 @@ thread apply ID1 ID2 command 让一个或者多个线程执行GDB命令command�
 
 thread apply all command 让所有被调试线程执行GDB命令command。
 
-
+set scheduler-locking off|on|step。在使用step或者continue命令调试当前被调试线程的时候，其他线程也是同时执行的，怎么只让被调试程序执行呢？通过这个命令就可以实现这个需求。 off 不锁定任何线程，也就是所有线程都执行，这是默认值。 on 只有当前被调试程序会执行。 step 在单步的时候，除了next过一个函数的情况(熟悉情况的人可能知道，这其实是一个设置断点然后continue的行为)以外，只有当前线程会执行。
 
 ##strcpy和strncpy用法和区别 
 
@@ -430,7 +430,6 @@ HTTP响应报文也由三个部分组成，分别是：状态行、消息报头�
 
         采用Slab Allocation机制：整理内存以便重复使用
         最近的memcached默认情况下采用了名为Slab Allocator的机制分配、管理内存。在该机制出现以前，内存的分配是通过对所有记录简单地进行malloc和free来进行的。但是，这种方式会导致内存碎片，加重操作系统内存管理器的负担，最坏的情况下，会导致操作系统比memcached进程本身还慢。Slab Allocator就是为解决该问题而诞生的。
-
 
 
 
