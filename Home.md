@@ -81,13 +81,6 @@ FAQ5: 进程间通信与线程间通信之间的关系?
 答: 因为WINDOWS运行的实体是线程, 狭义上的进程间通信其实是指分属于不同进程的线程之间的通讯.而单个进程之间的线程同步问题可归并为一种特殊的进程通信.它要用到内核支持的系统调用来保持线程之间同步. 通常用到的一些线程同步方法包括:Event, Mutex,信号量Semaphore,临界区资源等.
 
 
-gdb 多线程调试
-
-http://hi.baidu.com/hcq11/blog/item/9f5bfc6e696209d680cb4a25.html 
-http://hi.baidu.com/litto/blog/item/759389dd198111375882dd1e.html 
-
-http://blogold.chinaunix.net/u3/94700/showart_2389432.html   <推荐阅读>
-
  
 
 ##GDB多线程调试
