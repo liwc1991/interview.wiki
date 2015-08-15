@@ -81,6 +81,29 @@ FAQ5: 进程间通信与线程间通信之间的关系?
 答: 因为WINDOWS运行的实体是线程, 狭义上的进程间通信其实是指分属于不同进程的线程之间的通讯.而单个进程之间的线程同步问题可归并为一种特殊的进程通信.它要用到内核支持的系统调用来保持线程之间同步. 通常用到的一些线程同步方法包括:Event, Mutex,信号量Semaphore,临界区资源等.
 
 
+gdb 多线程调试
+
+http://hi.baidu.com/hcq11/blog/item/9f5bfc6e696209d680cb4a25.html 
+http://hi.baidu.com/litto/blog/item/759389dd198111375882dd1e.html 
+
+http://blogold.chinaunix.net/u3/94700/showart_2389432.html   <推荐阅读>
+
+ 
+
+##GDB多线程调试
+
+info threads 显示当前可调试的所有线程，每个线程会有一个GDB为其分配的ID，后面操作线程的时候会用到这个ID。 前面有*的是当前调试的线程。
+
+thread ID 切换当前调试的线程为指定ID的线程。
+
+break thread_test.c:123 thread all 在所有线程中相应的行上设置断点
+
+thread apply ID1 ID2 command 让一个或者多个线程执行GDB命令command。 
+
+thread apply all command 让所有被调试线程执行GDB命令command。
+
+
+
 ##strcpy和strncpy用法和区别 
 
 1. strcpy函数：顾名思义字符串复制函数：原型：extern char *strcpy(char *dest,char *src); 功能：把从src地址开始且含有NULL结束符的字符串赋值到以dest开始的地址空间，返回dest（地址中存储的为复制后的新值）。
@@ -414,7 +437,6 @@ HTTP响应报文也由三个部分组成，分别是：状态行、消息报头�
 
         采用Slab Allocation机制：整理内存以便重复使用
         最近的memcached默认情况下采用了名为Slab Allocator的机制分配、管理内存。在该机制出现以前，内存的分配是通过对所有记录简单地进行malloc和free来进行的。但是，这种方式会导致内存碎片，加重操作系统内存管理器的负担，最坏的情况下，会导致操作系统比memcached进程本身还慢。Slab Allocator就是为解决该问题而诞生的。
-
 
 
 
