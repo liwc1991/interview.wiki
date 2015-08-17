@@ -460,4 +460,13 @@ ClassCastException
 IndexOutOfBoundsException 
 
 
+##java选择题
+
+HashMap实际上是一个“链表散列”的数据结构，使用链地址法解决哈希冲突 
+
+Java还实现了真数组，避免了覆盖数据的可能。
+注意，是避免数据覆盖的可能，而不是数据覆盖类型 
+
+
+
 
