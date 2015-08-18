@@ -560,6 +560,12 @@ finally块的语句在try或catch中的return语句执行之后返回之前执�
 finally可以没有，也可以只有一个。无论有没有发生异常，它总会在这个异常处理结构的最后运行。即使你在try块内用return返回了，在返回前，finally总是要执行，这以便让你有机会能够在异常处理最后做一些清理工作。如关闭数据库连接等等。
 注意：如果没有catch语句块，那么finally块就是必须的。
 
+##java封装类
+
+在JDK中针对各种基本类型分别定义相应的引用类型–称为封装类 
+Boolean Byte Short Integer Long Float Double Character 
+
+
 
 
 
