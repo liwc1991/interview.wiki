@@ -546,7 +546,7 @@ Java中的java.util.TreeMap,java.util.TreeSet
 
 64MB=2^16B   64MB/1B=2^16  0~2^16-1
 
-##java中try和finally
+##java中try catch finally
 
 至少有两种情况下finally语句是不会被执行的：
 
@@ -556,6 +556,10 @@ Java中的java.util.TreeMap,java.util.TreeSet
 
 
 finally块的语句在try或catch中的return语句执行之后返回之前执行且finally里的修改语句可能影响也可能不影响try或catch中 return已经确定的返回值，若finally里也有return语句则覆盖try或catch中的return语句直接返回。
+
+finally可以没有，也可以只有一个。无论有没有发生异常，它总会在这个异常处理结构的最后运行。即使你在try块内用return返回了，在返回前，finally总是要执行，这以便让你有机会能够在异常处理最后做一些清理工作。如关闭数据库连接等等。
+注意：如果没有catch语句块，那么finally块就是必须的。
+
 
 
 
