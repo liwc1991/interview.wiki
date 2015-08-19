@@ -574,6 +574,14 @@ Boolean Byte Short Integer Long Float Double Character
 
 （c）服务器端的 Servlets 
 
+##qsort
+
+编译器函数库自带的快速排序函数。
+
+使用qsort()排序并用 bsearch()搜索是一个比较常用的组合，使用方便快捷。
+
+qsort 的函数原型是
+void qsort(void*base,size_t num,size_t width,int(__cdecl*compare)(const void*,const void*));
 
 
 
