@@ -583,7 +583,16 @@ Boolean Byte Short Integer Long Float Double Character
 qsort 的函数原型是
 ```
 void qsort(void*base,size_t num,size_t width,int(__cdecl*compare)(const void*,const void*));
+
+intcomp(const void*a,const void*b) 
+{ 
+return *(int*)a-*(int*)b; 
+} 
 ```
+
+上面是由小到大排序，return *(int *)b - *(int *)a; 为由大到小排序。
+
+
 
 
 
