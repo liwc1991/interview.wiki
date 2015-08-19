@@ -597,7 +597,8 @@ return *(int*)a-*(int*)b;
 
 ##初始化string
 string s4(n,"c");    //s4初始化,赋值为n个'c'
-
+s.substr(pos,n);//返回s中从pos开始的n个字符组成的串
+s.append(args);    //将args串接在s的后面,返回s的引用
 
 
 
