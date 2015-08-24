@@ -467,7 +467,87 @@ IndexOutOfBoundsException
 
 ##java选择题
 
-HashMap实际上是一个“链表散列”的数据结构，使用链地址法解决哈希冲突 
+##hashmap hashtable
+
+HashMap和Hashtable都实现了Map接口
+
+1.HashTable的方法是同步的，HashMap未经同步，所以在多线程场合要手动同步HashMap这个区别就像Vector和ArrayList一样。 
+
+2.HashTable不允许null值(key和value都不可以),HashMap允许null值(key和value都可以)。 
+
+3.HashTable有一个contains(Object value)，功能和containsValue(Object value)功能一样。 
+
+4.HashTable使用Enumeration，HashMap使用Iterator。 我们看到，通过迭代来遍历比枚举要多花尽一倍的时间。所以建议大家最好通过枚举类来遍历Hashtable哦。
+ 
+5.HashTable中hash数组默认大小是11，增加的方式是 old*2+1。HashMap中hash数组的默认大小是16，而且一定是2的指数。 
+
+6.哈希值的使用不同，Hashtable直接使用对象的hashCode，HashMap重新计算hash值，而且用与代替求模
+
+HashMap实际上是一个“链表散列”的数据结构，使用链地址法解决哈希冲突
+ 
+##反射
+
+通的java对象是通过new关键字把对应类的字节码文件加载到内存，然后创建该对象的。
+反射是通过一个名为Class的特殊类，用Class.forName("className");得到类的字节码对象，然后用newInstance()方法在虚拟机内部构造这个对象（针对无参构造函数）。
+也就是说反射机制让我们可以先拿到java类对应的字节码对象，然后动态的进行任何可能的操作，
+包括
+在运行时判断任意一个对象所属的类
+在运行时构造任意一个类的对象
+在运行时判断任意一个类所具有的成员变量和方法
+在运行时调用任意一个对象的方法
+这些都是反射的功能。
+使用反射的主要作用是方便程序的扩展。
+
+
+其中涉及：静态初始化代码块、构造代码块、构造方法
+
+当涉及到继承时，按照如下顺序执行：
+
+1、执行父类的静态代码块 
+```
+static {
+        System.out.println("static A");
+    }
+```
+输出:static A
+
+2、执行子类的静态代码块
+```
+static {
+        System.out.println("static B");
+    }
+```
+输出:static B
+
+3、执行父类的构造代码块
+```
+{
+        System.out.println("I’m A class");
+    }
+```
+输出:I'm A class
+
+4、执行父类的构造函数
+```
+public HelloA() {
+    }
+```
+输出：无
+
+5、执行子类的构造代码块
+```
+{
+        System.out.println("I’m B class");
+    }
+```
+输出:I'm B class
+
+6、执行子类的构造函数
+```
+public HelloB() {
+    }
+```
+输出：无
 
 Java还实现了真数组，避免了覆盖数据的可能。
 注意，是避免数据覆盖的可能，而不是数据覆盖类型 
@@ -486,6 +566,8 @@ Java程序的种类有：
 final修饰类、方法、属性！不能修饰抽象类，因为抽象类一般都是需要被继承的，final修饰后就不能继承了。
 
 final修饰的方法不能被重写而不是重载！
+
+
 
 ##TCP三次握手
 发送序列是自己发送报文的序列号，当前发送序列号是上一次发送序列号+1
@@ -679,6 +761,17 @@ return *(int*)a-*(int*)b;
 上面是由小到大排序，return *(int *)b - *(int *)a; 为由大到小排序。
 
 各参数：1 待排序数组首地址 2 数组中待排序元素数量 3 各元素的占用空间大小 4 指向函数的指针
+
+##push_heap  pop_heap
+
+push_heap()：新添加一个元素在末尾，然后重新调整堆序。也就是把元素添加在底层vector的end()处。
+
+该算法必须是在一个已经满足堆序的条件下，添加元素。该函数接受两个随机迭代器，分别表示first,end,区间范围。
+
+pop_heap()这个算法跟push_heap类似，参数一样。不同的是我们把堆顶元素取出来，放到了数组或者是vector的末尾，用原来末尾元素去替代，
+
+
+
 
 
 
