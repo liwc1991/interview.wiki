@@ -192,7 +192,81 @@ Thread thread = new Thread(myThread);
 thread.start();  
 ```
 
-#JAVA多线程同步
+##Java socket通信
+
+（1） 创建Socket；
+
+（2） 打开连接到Socket的输入/出流；
+
+（3） 按照一定的协议对Socket进行读/写操作；
+
+（4） 关闭Socket.
+
+客户端
+```
+Socket client=new Socket("127.0.0.1",4700);
+//建立连接后就可以往服务端写数据了   
+Writer writer = new OutputStreamWriter(client.getOutputStream());   
+writer.write("Hello Server.");   
+writer.flush();//写完后要记得flush
+```
+服务器端
+```
+ServerSocket server = new ServerSocket(port);   
+//server尝试接收其他Socket的连接请求，server的accept方法是阻塞式的   
+Socket socket = server.accept();   
+//跟客户端建立好连接之后，我们就可以获取socket的InputStream，并从中读取客户端发过来的信息了。   
+Reader reader = new InputStreamReader(socket.getInputStream());   
+len=reader.read(chars);
+reader.close();   
+socket.close();   
+server.close(); 
+```
+
+##linux c socket通信
+
+分TCP/UDP协议。
+
+TCP协议
+```
+//客户端
+/*创建客户端套接字--IPv4协议，面向连接通信，TCP协议*/  
+client_sockfd=socket(PF_INET,SOCK_STREAM,0)；
+/*将套接字绑定到服务器的网络地址上*/  
+connect(client_sockfd,(struct sockaddr *)&remote_addr,sizeof(struct sockaddr))；
+send(client_sockfd,buf,strlen(buf),0);  
+close(client_sockfd);//关闭套接字  
+``` 
+
+```
+//服务器端
+server_sockfd=socket(PF_INET,SOCK_DGRAM,0));
+bind(server_sockfd,(struct sockaddr *)&my_addr,sizeof(struct sockaddr));
+len=recvfrom(server_sockfd,buf,BUFSIZ,0,(struct sockaddr *)&remote_addr,&sin_size);
+close(server_sockfd);    
+``` 
+
+UDP协议
+```
+//客户端
+/*创建客户端套接字--IPv4协议，面向连接通信，TCP协议*/  
+client_sockfd=socket(PF_INET,SOCK_STREAM,0)；
+len=sendto(client_sockfd,buf,strlen(buf),0,(struct sockaddr *)&remote_addr,sizeof(struct sockaddr)); 
+close(client_sockfd);//关闭套接字  
+``` 
+
+```
+//服务器端
+server_sockfd=socket(PF_INET,SOCK_DGRAM,0));
+bind(server_sockfd,(struct sockaddr *)&my_addr,sizeof(struct sockaddr));
+len=recvfrom(server_sockfd,buf,BUFSIZ,0,(struct sockaddr *)&remote_addr,&sin_size);
+close(server_sockfd);    
+``` 
+
+
+
+
+##JAVA多线程同步
 1.同步方法 
    即有synchronized关键字修饰的方法。 
    由于java的每个对象都有一个内置锁，当用此关键字修饰方法时， 内置锁会保护整个方法。在调用该方法前，需要获得内置锁，否则就处于阻塞状态。
