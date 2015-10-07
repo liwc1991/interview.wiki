@@ -8,9 +8,10 @@ char *strcpy(char *dest, const char *src);
     NULL ;
     return address ; // 2分
 }
-
+···
 #include <assert.h>
 void assert( int expression );
+···
 assert的作用是现计算表达式 expression ，如果其值为假（即为0），那么它先向stderr打印一条出错信息，然后通过调用 abort 来终止程序运行。
 
 ## C++中四种类型转换方式
