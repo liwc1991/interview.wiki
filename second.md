@@ -1,5 +1,5 @@
 ## 字符串拷贝函数strcpy
-
+```
 char *strcpy(char *dest, const char *src);
 {
     assert((dest!=NULL) && (src !=NULL)); // 2分
@@ -8,10 +8,10 @@ char *strcpy(char *dest, const char *src);
     NULL ;
     return address ; // 2分
 }
-···
+
 #include <assert.h>
 void assert( int expression );
-···
+```
 assert的作用是现计算表达式 expression ，如果其值为假（即为0），那么它先向stderr打印一条出错信息，然后通过调用 abort 来终止程序运行。
 
 ## C++中四种类型转换方式
@@ -43,13 +43,13 @@ interpret是解释的意思，reinterpret即为重新解释，此标识符的意
 序列性容器::(vector)
 
 erase迭代器不仅使所有指向被删元素的迭代器失效，而且使被删元素之后的所有迭代器失效，所以不能使用erase(iter++)的方式，但是erase的返回值为下一个有效的迭代器，所以正确方法为:
-··· 
+``` 
   for( iter = c.begin(); iter != c.end(); )
             iter = c.erase(iter);
-···
+```
 关联性容器::(map)。erase迭代器只是被删元素的迭代器失效，但是返回值为void，所以要采用erase(iter++)的方式删除迭代器，正确方法为:
-···
+```
     for( iter = c.begin(); iter != c.end(); )  
                 c.erase(iter++);
-···
+```
 Tips:其实对于list两种方式都可以正常工作
