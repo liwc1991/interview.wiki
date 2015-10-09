@@ -53,3 +53,8 @@ erase迭代器不仅使所有指向被删元素的迭代器失效，而且使被
                 c.erase(iter++);
 ```
 Tips:其实对于list两种方式都可以正常工作
+
+## HashMap与ConcurrentHashMap的区别
+
+从ConcurrentHashMap代码中可以看出，它引入了一个“分段锁”的概念，具体可以理解为把一个大的Map拆分成N个小的HashTable，根据key.hashCode()来决定把key放到哪个HashTable中。
+在ConcurrentHashMap中，就是把Map分成了N个Segment，put和get的时候，都是现根据key.hashCode()算出放到哪个Segment中：每个segment中有lock()和unlock()。
